@@ -23,8 +23,8 @@ try:
         resp = requests.post(f"{BASE_URL}/image2vec", files={"file": f}, timeout=30)
     resp.raise_for_status()
     data = resp.json()
-    print("Dimension:", data["dimension"])
-    print("Embedding (first 8 dims):", data["embedding"][:8])
+    print("Image embedding dim:", data["dimension"])
+    print("Image embedding (first 8 dims):", data["embedding"][:8])
 except FileNotFoundError:
     print("Error: demo.jpg not found. Place a demo image in the current directory.")
     sys.exit(1)
@@ -39,7 +39,7 @@ try:
     resp.raise_for_status()
     data = resp.json()
     print("Text embedding dim:", data["dimension"])
-    print("Embedding (first 8 dims):", data["embedding"][:8])
+    print("Text embedding (first 8 dims):", data["embedding"][:8])
 except requests.exceptions.RequestException as e:
     print(f"Error calling /text2vec: {e}")
     if e.response is not None:
