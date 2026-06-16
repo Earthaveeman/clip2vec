@@ -20,14 +20,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Model files (large binaries)
+# Model files (large binaries — loaded from this directory at runtime)
 /data-sdc/
-*.bin
-*.safetensors
-*.pth
-*.pt
-*.ckpt
-*.h5
 
 # Environment
 .env
