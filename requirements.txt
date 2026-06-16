@@ -1,0 +1,8 @@
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+torch>=1.9.0
+torchvision>=0.10.0
+transformers>=4.16.0
+Pillow>=9.0.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
