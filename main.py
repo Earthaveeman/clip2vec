@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 MODEL_PATH = os.getenv("CLIP_MODEL_PATH", "/data-sdc/models/clip-vit-base-patch32")
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 MAX_IMAGE_SIZE_MB = int(os.getenv("MAX_IMAGE_SIZE_MB", "10"))
-MAX_IMAGE_DIMENSION = int(os.getenv("MAX_IMAGE_DIMENSION", "4096"))
+MAX_IMAGE_PIXELS = int(os.getenv("MAX_IMAGE_PIXELS", "4096"))
 
 model: CLIPModel | None = None
 processor: CLIPProcessor | None = None
@@ -92,10 +92,10 @@ async def image_to_vector(file: UploadFile = File(...)):
             detail=f"Image too large (max {MAX_IMAGE_SIZE_MB} MB)",
         )
     image = load_image_from_bytes(data)
-    if image.width > MAX_IMAGE_DIMENSION or image.height > MAX_IMAGE_DIMENSION:
+    if image.width > MAX_IMAGE_PIXELS or image.height > MAX_IMAGE_PIXELS:
         raise HTTPException(
             status_code=400,
-            detail=f"Image dimensions too large (max {MAX_IMAGE_DIMENSION}px)",
+            detail=f"Image dimensions too large (max {MAX_IMAGE_PIXELS}px per side)",
         )
     embedding = _encode_image(image)
     return EmbeddingResponse(embedding=embedding, dimension=len(embedding))

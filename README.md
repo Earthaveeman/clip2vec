@@ -25,7 +25,7 @@ The server runs on `http://0.0.0.0:8001` by default.
 | `HOST` | `0.0.0.0` | Server bind address |
 | `PORT` | `8001` | Server port |
 | `MAX_IMAGE_SIZE_MB` | `10` | Maximum uploaded image file size |
-| `MAX_IMAGE_DIMENSION` | `4096` | Maximum image width/height in pixels |
+| `MAX_IMAGE_PIXELS` | `4096` | Maximum image width/height in pixels per side |
 
 ## API
 
