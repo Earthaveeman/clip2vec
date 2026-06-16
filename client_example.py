@@ -39,6 +39,7 @@ try:
     resp.raise_for_status()
     data = resp.json()
     print("Text embedding dim:", data["dimension"])
+    print("Embedding (first 8 dims):", data["embedding"][:8])
 except requests.exceptions.RequestException as e:
     print(f"Error calling /text2vec: {e}")
     if e.response is not None:

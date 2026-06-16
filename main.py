@@ -14,7 +14,7 @@ from transformers import CLIPProcessor, CLIPModel
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-MODEL_PATH = os.getenv("CLIP_MODEL_PATH", "/data-sdc/models/clip-vit-base-patch32")
+MODEL_PATH = os.getenv("CLIP_MODEL_PATH", "/path/to/clip-vit-base-patch32")
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 MAX_IMAGE_SIZE_MB = int(os.getenv("MAX_IMAGE_SIZE_MB", "10"))
 MAX_IMAGE_PIXELS = int(os.getenv("MAX_IMAGE_PIXELS", "4096"))
